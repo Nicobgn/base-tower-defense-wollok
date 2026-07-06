@@ -1,0 +1,62 @@
+import wollok.game.*
+import controlador.*
+import estructuras.*
+import enemigos.*
+
+program TorresDelSur {
+  juego.iniciar()
+  menuPrincipal.configurarControles()
+  game.start()
+}
+
+object juego {
+  method iniciar() {
+    game.title("Torres del Sur")
+    game.width(24)
+    game.height(15)
+    game.boardGround("fondo_juego.png")
+    game.addVisual(cursorDeTorres)
+  }
+}
+
+object menuPrincipal {
+  method dificultadActual() = controladorDePartida.dificultadActual()
+  
+  method aumentarDificultad() {
+    controladorDePartida.aumentarDificultad()
+  }
+  
+  method disminuirDificultad() {
+    controladorDePartida.disminuirDificultad()
+  }
+  
+  method iniciarPartida() {
+    controladorDePartida.iniciarPartida()
+  }
+  
+  method iniciarNuevaPartida() {
+    controladorDePartida.iniciarNuevaPartida()
+  }
+  
+  method moverCursorSiguiente() {
+    controladorDePartida.moverCursorSiguiente()
+  }
+  
+  method moverCursorAnterior() {
+    controladorDePartida.moverCursorAnterior()
+  }
+  
+  method accionarTorreSeleccionada() {
+    controladorDePartida.accionarTorreSeleccionada()
+  }
+  
+  method configurarControles() {
+    keyboard.up().onPressDo({ self.aumentarDificultad() })
+    keyboard.down().onPressDo({ self.disminuirDificultad() })
+    keyboard.enter().onPressDo({ self.iniciarPartida() })
+    keyboard.right().onPressDo({ self.moverCursorSiguiente() })
+    keyboard.left().onPressDo({ self.moverCursorAnterior() })
+    keyboard.space().onPressDo({ self.accionarTorreSeleccionada() })
+    keyboard.r().onPressDo({ self.iniciarNuevaPartida() })
+  }
+}
