@@ -30,15 +30,7 @@ class Torre {
     )
   }
   
-  method mejorar(dificultad) {
-    if (((nivel % 5) == 0) && (alcance < 9)) {
-      alcance += 1
-    }
-    
-    danio += 5
-    nivel += 1
-    valorDeMejora += 5 * dificultad
-  }
+  method mejorar(dificultad)
   
   method valorDeMejora() = valorDeMejora
 }
@@ -49,32 +41,38 @@ class Obelisco inherits Torre (
   alcance = 1,
   valorDeMejora = 10
 ) {
-  
+  override method mejorar(dificultad) {
+    if (((nivel % 5) == 0) && (alcance < 9)) {
+      alcance += 1
+    }
+    
+    danio += 5
+    nivel += 1
+    valorDeMejora += 5 * dificultad
+  }
 }
 
 object creadorDeTorres {
-  method generarObelisco(posicion) {
-    return new Obelisco(posicion = posicion)
-  }
+  method generarObelisco(posicion) = new Obelisco(posicion = posicion)
 }
 
 object mapaDeTorres {
   const posiciones = [
+    game.at(6, 11),
+    game.at(10, 10),
+    game.at(12, 13),
+    game.at(13, 11),
+    game.at(15, 9),
+    game.at(13, 5),
+    game.at(10, 7),
+    game.at(9, 4),
+    game.at(6, 7),
     game.at(2, 5),
     game.at(4, 2),
     game.at(7, 0),
     game.at(10, 1),
     game.at(13, 2),
-    game.at(16, 0),
-    game.at(6, 7),
-    game.at(6, 11),
-    game.at(9, 4),
-    game.at(10, 7),
-    game.at(10, 10),
-    game.at(13, 5),
-    game.at(13, 11),
-    game.at(12, 13),
-    game.at(15, 9)
+    game.at(16, 0)
   ]
   
   method posiciones() = posiciones
